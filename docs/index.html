@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seen: Free Email Tracker for Gmail (Open &amp; Click Tracking)</title>
+<meta name="description" content="Seen is a free, open-source email tracker for Gmail. See when your emails are opened and which links are clicked, with read receipts, desktop notifications and no subscription. Self-hosted on your own Cloudflare account.">
+<meta name="keywords" content="gmail email tracker, free email tracker, gmail read receipts, email open tracking, link click tracking, chrome extension, self-hosted, open source">
+<link rel="canonical" href="https://moremory.github.io/seen/">
+<meta name="author" content="Mory (Alireza Moradpour)">
+<meta name="theme-color" content="#1a73e8">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seen: free email tracker for Gmail">
+<meta property="og:description" content="Know when your Gmail emails are opened and which links get clicked. Free, open source, no subscription.">
+<meta property="og:url" content="https://moremory.github.io/seen/">
+<meta property="og:image" content="https://moremory.github.io/seen/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seen: free email tracker for Gmail">
+<meta name="twitter:description" content="Read receipts for Gmail. Free, open source, self-hosted.">
+<meta name="twitter:image" content="https://moremory.github.io/seen/social-preview.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Seen","alternateName":"Seen email tracker for Gmail","applicationCategory":"BusinessApplication","operatingSystem":"Chrome, Edge, Brave, Arc (Windows, macOS, Linux)","description":"Free, open-source email tracker for Gmail. Tracks email opens and link clicks, shows read receipts in Gmail and sends desktop notifications. Self-hosted on Cloudflare Workers.","url":"https://moremory.github.io/seen/","downloadUrl":"https://github.com/Moremory/seen/releases/latest","codeRepository":"https://github.com/Moremory/seen","license":"https://opensource.org/licenses/MIT","image":"https://moremory.github.io/seen/social-preview.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Alireza Moradpour","alternateName":"Mory","url":"https://moremory.com","sameAs":["https://github.com/Moremory","https://www.linkedin.com/in/mormormory","https://www.instagram.com/alirezamoradpour/"]}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Seen really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Seen is free and open source under the MIT license. It runs on Cloudflare's free plan, which allows 100,000 requests a day."}},
+{"@type":"Question","name":"How does Seen know an email was opened?","acceptedAnswer":{"@type":"Answer","text":"When you press Send, Seen adds an invisible 1x1 image to the email. When the email is opened, the image loads from your own server and the open is saved."}},
+{"@type":"Question","name":"Can the person I email see that it is tracked?","acceptedAnswer":{"@type":"Answer","text":"Nothing visible is added: no logo and no footer. Links pass through your server before opening the real page instantly."}},
+{"@type":"Question","name":"Does Seen work on Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes, in Chrome, Edge, Brave and Arc on Mac, Windows and Linux. It does not work in Safari."}},
+{"@type":"Question","name":"Where is my data stored?","acceptedAnswer":{"@type":"Answer","text":"In a database on your own Cloudflare account. Nobody else, including the author, can see it."}},
+{"@type":"Question","name":"Why do some opens not show up?","acceptedAnswer":{"@type":"Answer","text":"If the reader's email app blocks images, the open cannot be detected. Link clicks are still tracked. Every email tracker has this limit."}}
+]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a73e8;--ink:#14181f;--sub:#5b6472;--line:#e4e8ef;--bg:#fff;--soft:#f3f6fb;--green:#188038}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1f6;--sub:#a7b0bf;--line:#283041;--bg:#0d1118;--soft:#141a24}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:8px}
+.navl{display:flex;gap:22px;flex-wrap:wrap}.navl a{color:var(--sub);text-decoration:none;font-size:15px}.navl a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding:40px 0 70px}
+h1{font-size:clamp(38px,5.4vw,60px);line-height:1.04;letter-spacing:-1.5px;margin:0 0 18px;text-wrap:balance}
+h1 span{color:var(--blue)}
+.lead{font-size:19px;color:var(--sub);max-width:540px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;min-height:48px}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{filter:brightness(1.08)}
+.btn.s{border:1px solid var(--line);color:var(--ink)}.btn.s:hover{background:var(--soft)}
+.facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--sub);font-size:14px}
+.facts b{color:var(--ink)}
+.shot{position:relative;max-width:440px;justify-self:center;width:100%}
+.shot img{width:100%;height:auto;border-radius:16px;box-shadow:0 24px 70px rgba(20,40,80,.18);border:1px solid var(--line);background:#fff}
+.chip{position:absolute;left:-56px;bottom:-26px;width:72%;border-radius:12px!important;box-shadow:0 14px 40px rgba(20,40,80,.2)!important}
+section{padding:70px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.8px;margin:0 0 14px;text-wrap:balance}
+.sec-lead{color:var(--sub);max-width:640px;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--soft);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--sub);font-size:15px}
+.tick{font-weight:800;color:var(--blue);letter-spacing:-3px;margin-right:6px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:16px;padding:22px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:10px}
+.steps h3{margin:0 0 6px;font-size:18px}.steps p{margin:0;color:var(--sub);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600}td:not(:first-child),th:not(:first-child){text-align:center}
+.yes{color:var(--green);font-weight:700}.no{color:#c5221f}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{color:var(--sub);margin:10px 0 0}
+.req{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:0;padding:0;list-style:none}
+.req li{padding-left:28px;position:relative;color:var(--sub)}.req li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+.req b{color:var(--ink)}
+.coffee{background:var(--soft);border-radius:20px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.coffee h2{font-size:28px;margin:0 0 6px}.coffee p{margin:0;color:var(--sub)}
+.btn.y{background:#ffdd00;color:#111}
+footer{padding:36px 0 50px;color:var(--sub);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--sub)}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:20px}.grid,.steps{grid-template-columns:1fr}.req{grid-template-columns:1fr}.chip{display:none}.navl{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:10px 6px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="./"><img src="icon.png" alt="Seen logo">Seen</a>
+  <div class="navl"><a href="#features">Features</a><a href="#how">How it works</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/Moremory/seen">GitHub</a></div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>Free email tracker <span>for Gmail</span></h1>
+    <p class="lead">See when your emails are opened and which links get clicked. Read receipts right inside Gmail, with no subscription and no “sent with” footer.</p>
+    <div class="cta">
+      <a class="btn p" href="https://github.com/Moremory/seen#-install">Install for free</a>
+      <a class="btn s" href="https://github.com/Moremory/seen">View on GitHub</a>
+    </div>
+    <div class="facts"><span><b>Free</b> forever</span><span><b>Open source</b> (MIT)</span><span><b>Your data</b> on your own server</span></div>
+  </div>
+  <div class="shot">
+    <img src="popup.png" alt="Seen popup listing tracked Gmail emails with opens and link clicks" width="760" height="860">
+    <img class="chip" src="compose.png" alt="Seen tracking switch next to the Gmail Send button" width="1040" height="220">
+  </div>
+</header>
+
+<section id="features">
+  <h2>Everything you need to know your email landed</h2>
+  <img src="gmail.png" alt="Read receipt inside a Gmail email" width="1520" height="600" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 0 28px;background:#fff">
+  <p class="sec-lead">Made for freelancers, job seekers, designers, salespeople and recruiters who send emails that matter.</p>
+  <div class="grid">
+    <div class="card"><h3><span class="tick">✓✓</span> Open tracking</h3><p>Know when, and how many times, each email was opened.</p></div>
+    <div class="card"><h3>🔗 Link click tracking</h3><p>See exactly which links were clicked, and when.</p></div>
+    <div class="card"><h3>🔔 Instant notifications</h3><p>A desktop alert the moment someone opens your email or clicks a link.</p></div>
+    <div class="card"><h3>📬 Ticks in Gmail</h3><p>✓ sent, ✓✓ opened, right next to your emails in the Sent list.</p></div>
+    <div class="card"><h3>🙈 Ignores your own views</h3><p>Opening your own sent copy or clicking your own links never counts.</p></div>
+    <div class="card"><h3>🔒 Private by design</h3><p>Runs on your free Cloudflare account. Nobody else sees your data.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="sec-lead">Seen adds an invisible image and tracked links when you press Send. Your own server records opens and clicks and forwards readers to the real page instantly.</p>
+  <ol class="steps">
+    <li><h3>Write in Gmail</h3><p>Compose as usual. “✓✓ Tracking” next to Send means the email will be tracked. One click turns it off.</p></li>
+    <li><h3>Send</h3><p>Seen adds a 1×1 invisible image and routes your links through your own server.</p></li>
+    <li><h3>See it land</h3><p>Ticks, a status bar inside the email, a popup list and notifications tell you what happened.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Seen vs. paid email trackers</h2>
+  <p class="sec-lead">The popular Gmail trackers charge every month, brand your emails and keep your data. Seen doesn't.</p>
+  <table>
+    <thead><tr><th></th><th>Seen</th><th>Typical paid tracker</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td class="yes">Free</td><td>Monthly subscription</td></tr>
+      <tr><td>Branding added to your emails</td><td class="yes">None</td><td class="no">Often, on free plans</td></tr>
+      <tr><td>Who stores your data</td><td class="yes">You</td><td>The company</td></tr>
+      <tr><td>Open and click tracking</td><td class="yes">Yes</td><td>Yes</td></tr>
+      <tr><td>Open source</td><td class="yes">Yes</td><td class="no">No</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="install">
+  <h2>Install in about 5 minutes</h2>
+  <p class="sec-lead">You don't need to know how to code. Ask Claude or any AI assistant to set it up for you, or use the one-click deploy button.</p>
+  <ul class="req">
+    <li><b>A Gmail account</b> (gmail.com or Google Workspace)</li>
+    <li><b>Chrome, Edge, Brave or Arc</b> on Windows, Mac or Linux</li>
+    <li><b>A free Cloudflare account</b> for your private server</li>
+    <li><b>Optional:</b> your own domain on Cloudflare</li>
+  </ul>
+  <div class="cta" style="margin-top:30px">
+    <a class="btn p" href="https://github.com/Moremory/seen#-install">Step-by-step guide</a>
+    <a class="btn s" href="https://github.com/Moremory/seen/releases/latest">Download the extension</a>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Is Seen really free?</summary><p>Yes. Seen is free and open source under the MIT license. It runs on Cloudflare's free plan, which allows 100,000 requests a day.</p></details>
+  <details><summary>How does Seen know an email was opened?</summary><p>When you press Send, Seen adds an invisible 1×1 image to the email. When the email is opened, the image loads from your own server and the open is saved.</p></details>
+  <details><summary>Can the person I email see that it's tracked?</summary><p>Nothing visible is added: no logo and no footer. Links pass through your server before opening the real page instantly.</p></details>
+  <details><summary>Does it work on Mac?</summary><p>Yes, in Chrome, Edge, Brave and Arc on Mac, Windows and Linux. It doesn't work in Safari.</p></details>
+  <details><summary>Where is my data stored?</summary><p>In a database on your own Cloudflare account. Nobody else, including the author, can see it.</p></details>
+  <details><summary>Why do some opens not show up?</summary><p>If the reader's email app blocks images, the open can't be detected. Link clicks are still tracked. Every email tracker has this limit.</p></details>
+</section>
+
+<section>
+  <div class="coffee">
+    <div><h2>Seen saved you a subscription?</h2><p>It's free and always will be. A coffee keeps it going. ☕</p></div>
+    <a class="btn y" href="https://buymeacoffee.com/moremory">Buy me a coffee</a>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">Made by <a href="https://moremory.com">Mory (Alireza Moradpour)</a>, an art director and motion designer in Toronto who builds free tools with AI · <a href="https://github.com/Moremory/seen">GitHub</a> · <a href="https://www.linkedin.com/in/mormormory">LinkedIn</a> · <a href="https://www.instagram.com/alirezamoradpour/">Instagram</a> · MIT License</div>
+</footer>
+</body>
+</html>
