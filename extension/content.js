@@ -103,7 +103,6 @@
   }
 
   // ---------- reading: spot my own pixel, tell the server it was me, show status ----------
-  const reported = new Map();
   function idFromImg(img) {
     const s = img.getAttribute('src') || '';
     const h = host().replace(/\./g, '\\.');
@@ -117,28 +116,32 @@
       if (u.host !== host() || !u.pathname.startsWith('/c/')) return null;
       let b = u.searchParams.get('u').replace(/-/g, '+').replace(/_/g, '/');
       while (b.length % 4) b += '=';
-      return new TextDecoder().decode(Uint8Array.from(atob(b), ch => ch.charCodeAt(0)));
+      return { id: u.pathname.split('/')[2], url: new TextDecoder().decode(Uint8Array.from(atob(b), ch => ch.charCodeAt(0))) };
     } catch { return null; }
   }
 
+  // Only touch emails *I* sent. Someone else on the same server (or anyone using Seen)
+  // can email me: their pixel and links must stay untouched so their tracking works.
+  const mine = id => list.mails.some(m => m.id === id);
+  const seenImgs = new WeakSet();
   function scanMessages() {
-    const now = Date.now();
     const selfIds = [];
     for (const img of document.querySelectorAll('img')) {
       if (img.closest('[g_editable="true"]')) continue;
       const id = idFromImg(img);
-      if (!id) continue;
-      if (!reported.has(id) || now - reported.get(id) > 60e3) { reported.set(id, now); selfIds.push(id); }
+      if (!id || !mine(id)) continue;
+      // tell the server once per time the message is shown, not on a timer
+      if (!seenImgs.has(img)) { seenImgs.add(img); selfIds.push(id); }
       const msg = img.closest('.a3s');
       if (msg) badge(msg, id);
     }
-    if (selfIds.length) send({ type: 'self', ids: selfIds });
-    // my own copy of tracked links: point straight at the real page so I don't count as a click
+    if (selfIds.length) send({ type: 'self', ids: [...new Set(selfIds)] });
+    // my own copy of my tracked links: point straight at the real page so I don't count as a click
     for (const a of document.querySelectorAll('.a3s a[href]')) {
       if (a.dataset.mtFixed) continue;
       const o = origFromLink(a.href);
-      if (o) { a.href = o; a.removeAttribute('data-saferedirecturl'); }
-      a.dataset.mtFixed = '1';
+      if (o && mine(o.id)) { a.href = o.url; a.removeAttribute('data-saferedirecturl'); a.dataset.mtFixed = '1'; }
+      else if (!o) a.dataset.mtFixed = '1';
     }
   }
 
