@@ -123,7 +123,9 @@
   // Only touch emails *I* sent. Someone else on the same server (or anyone using Seen)
   // can email me: their pixel and links must stay untouched so their tracking works.
   const mine = id => list.mails.some(m => m.id === id);
-  const seenImgs = new WeakSet();
+  // Report "it's me looking" once per email per opened conversation, not on every Gmail re-render,
+  // so a real open by the other person a few seconds later is never mistaken for mine.
+  const reportedView = new Set();
   function scanMessages() {
     const selfIds = [];
     for (const img of document.querySelectorAll('img')) {
@@ -131,7 +133,8 @@
       const id = idFromImg(img);
       if (!id || !mine(id)) continue;
       // tell the server once per time the message is shown, not on a timer
-      if (!seenImgs.has(img)) { seenImgs.add(img); selfIds.push(id); }
+      const key = id + '|' + location.hash;
+      if (!reportedView.has(key)) { reportedView.add(key); selfIds.push(id); }
       const msg = img.closest('.a3s');
       if (msg) badge(msg, id);
     }
