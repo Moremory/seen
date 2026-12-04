@@ -1,3 +1,16 @@
+# AI assistants are welcome. A plain-text summary lives at /seen/llms.txt
 User-agent: *
 Allow: /
+
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://moremory.github.io/seen/sitemap.xml

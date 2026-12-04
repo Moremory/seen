@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seen: Free Email Tracker for Gmail (Open &amp; Click Tracking)</title>
 <meta name="description" content="Seen is a free, open-source email tracker for Gmail. See when your emails are opened and which links are clicked, with read receipts, desktop notifications and no subscription. Self-hosted on your own Cloudflare account.">
-<meta name="keywords" content="gmail email tracker, free email tracker, gmail read receipts, email open tracking, link click tracking, chrome extension, self-hosted, open source">
+<meta name="keywords" content="gmail email tracker, free email tracker, gmail read receipts, email open tracking, link click tracking, mailtrack alternative, mailsuite alternative, streak alternative, chrome extension, self-hosted, open source">
 <link rel="canonical" href="https://moremory.github.io/seen/">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://moremory.github.io/seen/llms.txt">
 <meta name="author" content="Mory (Alireza Moradpour)">
 <meta name="theme-color" content="#1a73e8">
 <link rel="icon" type="image/png" href="icon.png">
@@ -30,8 +31,17 @@
 {"@type":"Question","name":"Can the person I email see that it is tracked?","acceptedAnswer":{"@type":"Answer","text":"Nothing visible is added: no logo and no footer. Links pass through your server before opening the real page instantly."}},
 {"@type":"Question","name":"Does Seen work on Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes, in Chrome, Edge, Brave and Arc on Mac, Windows and Linux. It does not work in Safari."}},
 {"@type":"Question","name":"Where is my data stored?","acceptedAnswer":{"@type":"Answer","text":"In a database on your own Cloudflare account. Nobody else, including the author, can see it."}},
-{"@type":"Question","name":"Why do some opens not show up?","acceptedAnswer":{"@type":"Answer","text":"If the reader's email app blocks images, the open cannot be detected. Link clicks are still tracked. Every email tracker has this limit."}}
-]}]}
+{"@type":"Question","name":"Why do some opens not show up?","acceptedAnswer":{"@type":"Answer","text":"If the reader's email app blocks images, the open cannot be detected. Link clicks are still tracked. Every email tracker has this limit."}},
+{"@type":"Question","name":"Is Seen a free alternative to Mailtrack, Mailsuite or Streak?","acceptedAnswer":{"@type":"Answer","text":"Yes. Seen does the core job of paid Gmail trackers like Mailtrack, Mailsuite and Streak (email open tracking, link click tracking and read receipts in Gmail) for free, without a sent-with footer, and with your data on your own server."}},
+{"@type":"Question","name":"Does Gmail have read receipts?","acceptedAnswer":{"@type":"Answer","text":"Gmail only offers read receipts on some Google Workspace accounts, and the reader can decline them. Seen adds read receipts to any Gmail or Workspace account."}},
+{"@type":"Question","name":"Can I see if someone opened my email in Gmail?","acceptedAnswer":{"@type":"Answer","text":"Not with Gmail alone. With Seen installed, every tracked email shows a single tick when sent and a double tick when opened, plus which links were clicked."}}
+]},
+{"@type":"HowTo","name":"How to track if someone opened your email in Gmail (free)","totalTime":"PT5M","tool":[{"@type":"HowToTool","name":"Chrome, Edge, Brave or Arc"},{"@type":"HowToTool","name":"Free Cloudflare account"}],"step":[
+{"@type":"HowToStep","name":"Set up your free server","text":"Ask Claude or another AI assistant to set up Seen from github.com/Moremory/seen, or use the Deploy to Cloudflare button."},
+{"@type":"HowToStep","name":"Install the extension","text":"Download seen-extension.zip from the latest release, open chrome://extensions, turn on Developer mode and click Load unpacked."},
+{"@type":"HowToStep","name":"Connect and send","text":"Paste your server address and key in Seen's settings, refresh Gmail and send an email with Tracking on."},
+{"@type":"HowToStep","name":"See opens and clicks","text":"Ticks in your Sent list, a status bar in each email and desktop notifications show when your email is opened and which links are clicked."}]}
+]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +79,8 @@ h1 em{font-style:normal;color:var(--blue)}
 .b2{border:1px solid var(--line);color:var(--ink);background:var(--card)}.b2:hover{background:var(--soft)}
 .facts{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:var(--dim);font-size:14px}
 .facts b{color:var(--ink)}
-.by{margin-top:18px;font:12.5px var(--mono);color:var(--faint)}.by a{color:var(--ink)}
+.by{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--dim);font-size:15px;transition:border-color .2s}
+.by:hover{border-color:var(--ink)}.by img{border-radius:5px}.by b{color:var(--ink);font-weight:600}.by em{font:normal 500 13px var(--mono);color:var(--blue)}
 .st{display:inline-block;font:11px var(--mono);color:#fff;background:var(--blue);padding:3px 8px;border-radius:4px;vertical-align:2px;margin-right:6px}
 .shot{position:relative;max-width:440px;justify-self:center;width:100%}
 .shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(20,40,80,.16)}
@@ -135,7 +146,7 @@ footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--ink)}
       <a class="b2" href="#how">How it works</a>
     </div>
     <div class="facts"><span><b>Free</b> forever</span><span><b>Open source</b> (MIT)</span><span><b>Your data</b> on your own server</span></div>
-    <p class="by">built by <a href="https://moremory.com">Mory</a> · art director &amp; AI creative technologist · <a href="https://moremory.com">moremory.com</a></p>
+    <a class="by" href="https://moremory.com"><img src="icon.png" alt="" width="22" height="22"><span><b>Built by Mory</b>, art director &amp; AI creative technologist</span><em>moremory.com ↗</em></a>
   </div>
   <div class="shot">
     <span class="frame-l">sys/01 · seen</span>
@@ -208,6 +219,9 @@ Follow SETUP_WITH_AI.md in the repo.</pre>
   <details><summary>Is Seen really free?</summary><p>Yes. Seen is free and open source under the MIT license. It runs on Cloudflare's free plan, which allows 100,000 requests a day.</p></details>
   <details><summary>How does Seen know an email was opened?</summary><p>When you press Send, Seen adds an invisible 1×1 image to the email. When the email is opened, the image loads from your own server and the open is saved.</p></details>
   <details><summary>Can the person I email see that it's tracked?</summary><p>Nothing visible is added: no logo and no footer. Links pass through your server before opening the real page instantly.</p></details>
+  <details><summary>Is Seen a free alternative to Mailtrack, Mailsuite or Streak?</summary><p>Yes. Seen does the core job of paid Gmail trackers like Mailtrack, Mailsuite and Streak (email open tracking, link click tracking and read receipts in Gmail) for free, without a "sent with" footer, and with your data on your own server.</p></details>
+  <details><summary>Does Gmail have read receipts?</summary><p>Gmail only offers read receipts on some Google Workspace accounts, and the reader can decline them. Seen adds read receipts to any Gmail or Workspace account and tells you when your email was opened, without asking the reader.</p></details>
+  <details><summary>Can I see if someone opened my email in Gmail?</summary><p>Not with Gmail alone. With Seen installed, every tracked email shows ✓ when sent and ✓✓ when opened, plus which links were clicked, right inside Gmail.</p></details>
   <details><summary>Does it work on Mac?</summary><p>Yes, in Chrome, Edge, Brave and Arc on Mac, Windows and Linux. It doesn't work in Safari.</p></details>
   <details><summary>Where is my data stored?</summary><p>In a database on your own Cloudflare account. Nobody else, including the author, can see it.</p></details>
   <details><summary>Why do some opens not show up?</summary><p>If the reader's email app blocks images, the open can't be detected. Link clicks are still tracked. Every email tracker has this limit.</p></details>
