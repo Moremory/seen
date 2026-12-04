@@ -3,7 +3,7 @@
 //
 // Secrets: KEYS = "name1:key1,name2:key2" (one key per person). A single TOKEN secret also works (owner "me").
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
-const SELF_WINDOW = 30e3;    // opens within 30s of the sender viewing it = his own view
+const SELF_WINDOW = 10e3;    // opens within 10s of the sender viewing it = his own view
 const FRESH_WINDOW = 15e3;   // opens within 15s of sending = Gmail showing the sent copy
 
 let ready = null;
