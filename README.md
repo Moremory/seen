@@ -17,6 +17,7 @@
 </p>
 
 <p align="center">
+  <a href="https://moremory.github.io/seen/"><b>Website</b></a> ·
   <a href="#-requirements">Requirements</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-how-to-use">How to use</a> ·
