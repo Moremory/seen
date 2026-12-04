@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:380px;max-height:560px;font:13px/1.4 'Google Sans',Roboto,Arial,sans-serif;color:#202124;background:#fff}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #eceff1;position:sticky;top:0;background:#fff;z-index:1}
+h1{margin:0;font-size:15px;font-weight:600}
+header small{color:#80868b;font-size:11px}
+.ic{border:0;background:none;cursor:pointer;color:#5f6368;font-size:16px;padding:4px 6px;border-radius:6px}
+.ic:hover{background:#f1f3f4}
+#list{padding:4px 0}
+.m{padding:9px 14px;border-bottom:1px solid #f1f3f4;cursor:pointer}
+.m:hover{background:#f8f9fa}
+.row{display:flex;gap:8px;align-items:baseline}
+.t{font-weight:700;letter-spacing:-2px;color:#9aa0a6;width:20px;flex:none}
+.t.on{color:#1a73e8}.t.clk{color:#188038}
+.s{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.w{color:#80868b;font-size:11.5px;flex:none}
+.meta{margin-left:28px;color:#5f6368;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev{display:none;margin:6px 0 0 28px;font-size:12px;color:#3c4043}
+.m.open .ev{display:block}
+.ev div{padding:2px 0}
+.ev a{color:#1a73e8;text-decoration:none;word-break:break-all}
+.del{margin-top:4px;border:0;background:none;color:#d93025;cursor:pointer;padding:0;font-size:11.5px}
+.empty{padding:30px 20px;text-align:center;color:#80868b}
+.err{margin:10px 14px;padding:8px 10px;border-radius:8px;background:#fce8e6;color:#c5221f;font-size:12px}
+#set{display:none;padding:12px 14px;border-bottom:1px solid #eceff1;background:#f8f9fa}
+#set.show{display:block}
+#set label{display:block;margin:0 0 8px;font-size:12px;color:#5f6368}
+#set input[type=text]{width:100%;margin-top:3px;padding:6px 8px;border:1px solid #dadce0;border-radius:6px;font:12px monospace}
+#set .ck{display:flex;gap:6px;align-items:center;color:#202124}
+#save{margin-top:4px;padding:6px 14px;border:0;border-radius:6px;background:#1a73e8;color:#fff;cursor:pointer}
+footer{padding:10px 14px;border-top:1px solid #eceff1;color:#80868b;font-size:11.5px;text-align:center}
+footer a{color:#5f6368;text-decoration:none}footer a:hover{color:#1a73e8}
+.setup{padding:22px 18px;text-align:center;color:#3c4043}
+.setup button{margin-top:10px;padding:7px 16px;border:0;border-radius:6px;background:#1a73e8;color:#fff;cursor:pointer}
+</style></head>
+<body>
+<header><div><h1>Seen</h1><small id="upd"></small></div><div><button class="ic" id="ref" title="Refresh">↻</button><button class="ic" id="gear" title="Settings">⚙</button></div></header>
+<div id="set">
+  <label class="ck"><input type="checkbox" id="defOn"> Track new emails by default</label>
+  <label class="ck"><input type="checkbox" id="notify"> Notify me on opens and clicks</label>
+  <label>Server<input type="text" id="server"></label>
+  <label>Key<input type="text" id="token"></label>
+  <button id="save">Save</button>
+</div>
+<div id="err"></div>
+<div id="list"></div>
+<footer>Made by <a href="https://moremory.com" target="_blank">Mory</a> · <a href="https://www.instagram.com/alirezamoradpour/" target="_blank">Instagram</a> · <a href="https://buymeacoffee.com/moremory" target="_blank">☕ Support</a></footer>
+<script src="config.js"></script>
+<script src="popup.js"></script>
+</body></html>
