@@ -48,6 +48,7 @@ Cloudflare dashboard → Workers & Pages → seen-mail-tracker → Settings → 
 
 ### 5. Install the extension
 1. The user downloads the latest `seen-extension.zip` from the repo's Releases page (or uses the `extension` folder from the clone) and unzips it.
+   Have them move the folder to a permanent place such as `Documents/seen-extension` first. The browser loads the extension from that folder, so deleting or moving it later breaks Seen ("File not found").
 2. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, choose the folder.
 3. Click the Seen icon → ⚙ → paste the server address and **their own** key → Save.
 4. Refresh Gmail. "✓✓ Tracking" appears next to Send.

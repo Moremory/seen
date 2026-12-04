@@ -148,14 +148,19 @@ node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"
 ### Part 2: the extension
 
 1. Download **`seen-extension.zip`** from the [latest release](https://github.com/Moremory/seen/releases/latest) and unzip it
-2. Open `chrome://extensions` (Edge: `edge://extensions`)
-3. Turn on **Developer mode**
-4. Click **Load unpacked** and choose the unzipped `seen-extension` folder
-5. Click the 🧩 puzzle icon and **pin** Seen
-6. Click the Seen icon → ⚙ → paste your **server address** and **your key** → **Save**
-7. Refresh Gmail. You'll see **✓✓ Tracking** next to Send 🎉
+2. **Move the `seen-extension` folder to a permanent place**, like your `Documents` folder (see the warning below)
+3. Open `chrome://extensions` (Edge: `edge://extensions`)
+4. Turn on **Developer mode**
+5. Click **Load unpacked** and choose the `seen-extension` folder in Documents
+6. Click the 🧩 puzzle icon and **pin** Seen
+7. Click the Seen icon → ⚙ → paste your **server address** and **your key** → **Save**
+8. Refresh Gmail. You'll see **✓✓ Tracking** next to Send 🎉
 
-> Keep the unzipped folder where it is. Chrome loads the extension from it.
+> ⚠️ **Don't delete, move or rename the `seen-extension` folder after installing.**
+> Chrome and Edge load Seen directly from that folder. If it's gone (for example, you installed it from Downloads and later cleaned Downloads), Seen stops working and the popup shows **"File not found"**.
+> Your data is safe on your server: just put the folder back, or load it again with **Load unpacked**.
+>
+> **To update later:** copy the new files **over** the old ones in the same folder, then click ↻ on the Seen card in `chrome://extensions`.
 
 ## 📬 How to use
 
@@ -213,7 +218,7 @@ In a D1 database on your own Cloudflare account. Only you (and anyone you give a
 
 <details>
 <summary><b>How do I update?</b></summary>
-Download the new release, replace the folder's files, then click ↻ on the Seen card in <code>chrome://extensions</code>. For the server, run <code>npx wrangler deploy</code> again or redeploy from the Cloudflare dashboard.
+Download the new release and copy its files <b>over</b> the files in your existing <code>seen-extension</code> folder (don't move or delete the folder), then click ↻ on the Seen card in <code>chrome://extensions</code>. For the server, run <code>npx wrangler deploy</code> again or redeploy from the Cloudflare dashboard.
 </details>
 
 ## 🛠 Troubleshooting
@@ -221,6 +226,7 @@ Download the new release, replace the folder's files, then click ↻ on the Seen
 | Problem | Fix |
 |---|---|
 | No **✓✓ Tracking** next to Send | Refresh Gmail after installing the extension |
+| Popup says **"File not found"** | The extension folder was moved or deleted. Put it in a permanent place (like Documents), remove Seen in `chrome://extensions` and **Load unpacked** again |
 | Popup says **"Can't reach the server"** | Check the server address (starts with `https://`, no `/` at the end) and your key |
 | Server page says **"Almost there"** | The `KEYS` secret is missing. Add it in Cloudflare → your worker → Settings → Variables and Secrets |
 | Opens never appear | The reader's email app may block images. Test with a link click |
