@@ -1,0 +1,10 @@
+{
+  // Seen server: Cloudflare Worker + D1. The database is created for you on first deploy.
+  "name": "seen-mail-tracker",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "seen" }
+  ]
+}
