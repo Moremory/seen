@@ -33,6 +33,9 @@
     const body = bodyOf(c);
     if (!body || !trackOn(c) || !cfg.server || !cfg.token) return;
     if (body.querySelector('img[data-mt]')) return; // already prepared (e.g. undo send)
+    // a reply quotes the earlier email; drop my old tracking image from the quote so
+    // reading the reply doesn't count as another open of the earlier email
+    for (const q of body.querySelectorAll('.gmail_quote img, blockquote img')) if (idFromImg(q)) q.remove();
     const id = newId();
     const links = [];
     let n = 0;
