@@ -5,6 +5,7 @@
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 const SELF_WINDOW = 4e3;     // opens within 4s of the sender viewing it = his own view
 const FRESH_WINDOW = 15e3;   // opens within 15s of sending = Gmail showing the sent copy
+const SESSION_GAP = 5 * 60e3; // image loads closer than this = one view
 
 let ready = null;
 function init(db) {
@@ -144,6 +145,28 @@ export default {
         `SELECT id,mail_id,type,n,url,ts,loc FROM mail_events WHERE self=0 AND mail_id IN (SELECT id FROM mails WHERE owner=? ORDER BY sent DESC LIMIT 300) ORDER BY ts`).bind(owner).all()).results : [];
       const by = {};
       for (const e of evs) (by[e.mail_id] ||= []).push(e);
+      // Clean up opens so the count means "times they looked", not "times the image loaded".
+      // 1) drop loads right after sending (the sender's own compose window / sent copy)
+      // 2) a reply quotes the earlier email, so its old pixel loads again when the reply is read:
+      //    if a newer email to the same people loaded within 5s, that load belongs to the newer one
+      // 3) Gmail reloads images as messages in a thread are expanded: loads less than
+      //    SESSION_GAP apart count as one view
+      const opensByRcpt = {};
+      for (const x of mails) for (const e of by[x.id] || []) if (e.type === 'open') (opensByRcpt[x.rcpt] ||= []).push({ ts: e.ts, sent: x.sent });
+      for (const x of mails) {
+        const list = by[x.id];
+        if (!list) continue;
+        const peers = opensByRcpt[x.rcpt] || [];
+        let last = -Infinity;
+        by[x.id] = list.filter(e => {
+          if (e.type !== 'open') return true;
+          if (e.ts < x.sent + FRESH_WINDOW) return false;
+          if (x.rcpt && peers.some(o => o.sent > x.sent && Math.abs(o.ts - e.ts) <= 5e3)) return false;
+          const keep = e.ts - last > SESSION_GAP;
+          last = e.ts;
+          return keep;
+        });
+      }
       return json({
         now,
         mails: mails.map(x => ({ id: x.id, subject: x.subject, rcpt: x.rcpt, sent: x.sent, links: JSON.parse(x.links || '[]'), events: by[x.id] || [] })),
