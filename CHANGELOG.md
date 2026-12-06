@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.7
+- New icon, part of the Mory app family
+
 ## 1.0.6
 - Fixed: open counts now mean real views. Image reloads a few minutes apart count as one view, and loads right after sending are ignored (server update)
 - Fixed: replying to a tracked email no longer counts as another open of the earlier email
